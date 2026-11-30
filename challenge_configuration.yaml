@@ -12,6 +12,9 @@ challenge_long_name: Example Forecasting Challenge
 # CHANGE: this repository, and where its dashboard is published (GitHub Pages).
 github_repo: rqthomas/challenge-template
 challenge_url: https://rqthomas.github.io/challenge-template/
+# The organisation hosting the challenge: the catalog names it as the host of every model.
+host_url: "https://www.ltreb-reservoirs.org"
+host_name: "Virginia Tech Center for Ecosystem Forecasting"
 
 # How to cite the challenge, one formatted reference per entry. The dashboard lists them on the home
 # page and the Data page (web addresses become links), the catalog takes the DOI of the first as
@@ -205,5 +208,3 @@ catalog_config:
   # (`challenge_long_name`); set about_string, about_title, documentation_url or catalog_title
   # to point elsewhere. Its collections are in the folders forecasts, scores, summaries, targets
   # and sites, and its extent is that of the sites in sites.csv.
-  host_url: "https://www.ltreb-reservoirs.org"
-  host_name: "Virginia Tech Center for Ecosystem Forecasting"
