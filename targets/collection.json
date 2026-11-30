@@ -90,13 +90,22 @@
   ],
   "assets": {
     "Lakes": {
-      "href": "https://s3.us-east-005.backblazeb2.com/template-challenge/targets/project_id=templatecast/duration=P1D/lakes-targets.csv.gz",
-      "type": "text/csv",
-      "title": "Lakes Target Access",
+      "href": "https://s3.us-east-005.backblazeb2.com/template-challenge/targets/project_id=templatecast/duration=P1D/lakes-targets.parquet",
+      "type": "application/x-parquet",
+      "title": "Lakes Target Access (parquet)",
       "roles": [
         "data"
       ],
-      "description": "This R code will return the data in this file.\n\n### R\n\n```{r}\n# Use code below\n\nurl <- \"https://s3.us-east-005.backblazeb2.com/template-challenge/targets/project_id=templatecast/duration=P1D/lakes-targets.csv.gz\"\ndf <- readr::read_csv(url, show_col_types = FALSE)\n```"
+      "description": "This R code will return the data in this file.\n\n### R\n\n```{r}\n# Use code below\n\nurl <- \"https://s3.us-east-005.backblazeb2.com/template-challenge/targets/project_id=templatecast/duration=P1D/lakes-targets.parquet\"\ndf <- arrow::read_parquet(url)\n```"
+    },
+    "Lakes_csv": {
+      "href": "https://s3.us-east-005.backblazeb2.com/template-challenge/targets-csv/project_id=templatecast/duration=P1D/lakes-targets.csv",
+      "type": "text/csv",
+      "title": "Lakes Target Access (CSV)",
+      "roles": [
+        "data"
+      ],
+      "description": "This R code will return the data in this file.\n\n### R\n\n```{r}\n# Use code below\n\nurl <- \"https://s3.us-east-005.backblazeb2.com/template-challenge/targets-csv/project_id=templatecast/duration=P1D/lakes-targets.csv\"\ndf <- readr::read_csv(url, show_col_types = FALSE)\n```"
     }
   }
 }
