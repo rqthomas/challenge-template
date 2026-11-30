@@ -150,6 +150,9 @@ dashboard:
   # it is made (it uses yesterday's weather run), so the default 2 is enough; raise it if your slowest
   # regular submitter's forecasts arrive later.
   settle_days: 2
+  # The forecast explorer also offers the forecast made this many days ago, to compare a forecast with
+  # what was observed over its whole horizon. Default: each variable's max_horizon (30 days here).
+  # earlier_forecast_days: 30
   # A working example submission, linked from the instructions.
   example_submission_repo: rqthomas/challenge-template-example-submission
   # Further references to cite, one string each. They are shown on the home page and the Data
