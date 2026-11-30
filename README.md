@@ -111,8 +111,11 @@ pipeline's schedule (`pipeline.yaml`) commented out until the steps in *Going li
 
 One workflow, `.github/workflows/pipeline.yaml`, runs the whole challenge once a day: targets,
 baselines, submissions, bundling, scoring, then the dashboard and the catalog, each stage waiting
-for the one before. The other workflows (`targets.yaml`, `submissions.yaml`, ...) have no schedule;
-they are for running a stage by hand.
+for the one before. The other workflows (`targets.yaml`, `baselines.yaml`, ...) have no schedule;
+they are for running a stage by hand. The exception is `submissions.yaml`, which also runs every
+four hours (`23 */4 * * *`), so that a forecast's publication time (`pub_datetime`, the time it is
+processed) is close to its upload or commit. It shares the pipeline's concurrency group, so the two
+never overlap.
 
 Why one chain: GitHub's free runners start scheduled workflows hours late (4 to 12 hours here) and
 drop some, each workflow by a different amount. With a schedule for each stage, a forecast
