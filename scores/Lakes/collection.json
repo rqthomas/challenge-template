@@ -174,7 +174,7 @@
       "roles": [
         "data"
       ],
-      "description": "Use `arrow` for remote access to the database. This R code will return scores for the Lakes variables.\n\n### R\n\n```{r}\n# Use code below\n\nall_results <- arrow::open_dataset(\"s3://anonymous@template-challenge/scores/bundled-parquet/project_id=templatecast?endpoint_override=s3.us-east-005.backblazeb2.com&region=us-east-005\")\ndf <- all_results |>\n  dplyr::filter(variable %in% c(\"temperature\")) |>\n  dplyr::collect()\n```\n\nYou can use dplyr operations before calling `dplyr::collect()` to `summarise`, `select` columns, and/or `filter` rows prior to pulling the data into a local `data.frame`. Reducing the data that is pulled locally will speed up the data download speed and reduce your memory usage."
+      "description": "Use `arrow` for remote access to the database. This R code will return scores for the Lakes variables.\n\n### R\n\n```{r}\n# Use code below\n\nall_results <- arrow::open_dataset(\"s3://anonymous@template-challenge/scores/bundled-parquet/project_id=templatecast?endpoint_override=s3.us-east-005.backblazeb2.com&region=us-east-005\")\ndf <- all_results |>\n  dplyr::filter(variable %in% c(\"temperature\", \"chla\")) |>\n  dplyr::collect()\n```\n\nYou can use dplyr operations before calling `dplyr::collect()` to `summarise`, `select` columns, and/or `filter` rows prior to pulling the data into a local `data.frame`. Reducing the data that is pulled locally will speed up the data download speed and reduce your memory usage."
     },
     "thumbnail": {
       "href": "https://raw.githubusercontent.com/addelany/vera4cast/main/catalog/thumbnail_plots/fcr_catwalk.jpg",
