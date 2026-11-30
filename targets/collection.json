@@ -30,7 +30,7 @@
     {
       "rel": "about",
       "type": "text/html",
-      "href": "https://projects.ecoforecast.org/challenge-template",
+      "href": "https://rqthomas.github.io/challenge-template/",
       "title": "Example Forecasting Challenge"
     },
     {
@@ -44,7 +44,7 @@
   "extent": {
     "spatial": {
       "bbox": [
-        [-79.84, 37.3, -79.81, 37.32]
+        [-79.8372, 37.3032, -79.8159, 37.3129]
       ]
     },
     "temporal": {
