@@ -13,6 +13,15 @@ challenge_long_name: Example Forecasting Challenge
 github_repo: rqthomas/challenge-template
 challenge_url: https://rqthomas.github.io/challenge-template/
 
+# How to cite the challenge, one formatted reference per entry. The dashboard lists them on the home
+# page and the Data page (web addresses become links), the catalog takes the DOI of the first as
+# the catalog's and lists every one that has a DOI as a publication. CHANGE for your own data: the
+# water temperature and chlorophyll-a targets are the Virginia Reservoirs LTREB's, from the VERA
+# Forecasting Challenge (https://www.ltreb-reservoirs.org/vera4cast/).
+citations:
+  - "Cayelan C. Carey, Adrienne Breef-Pilz, Austin D. Delany, et al. A real-time, automated ecological monitoring workflow and data publication program to enable daily ecosystem forecasting. ESS Open Archive. 05 November 2026. https://doi.org/10.22541/essoar.15011733/v1"
+  - "Thomas, R.Q. and C. Boettiger. 2026. Cyberinfrastructure to Support Ecological Forecasting Challenges. Ecosphere 17:e70682 https://doi.org/10.1002/ecs2.70682."
+
 # STORAGE --------------------------------------------------------------------
 # Everything lives in one private Backblaze B2 bucket, `template-challenge`,
 # through its S3-compatible API. The region (us-east-005) is read from the
@@ -117,16 +126,15 @@ target_groups:
     focal_sites: [fcre, bvre]
     thumbnail_link: 'https://raw.githubusercontent.com/addelany/vera4cast/main/catalog/thumbnail_plots/fcr_catwalk.jpg'
     thumbnail_title: 'Falling Creek Reservoir catwalk (VERA)'
-    baselines:
-      - {model_id: climatology, method: climatology, schedule: daily}
-      # Chlorophyll-a is positive and skewed, so the random walk is on its logarithm.
-      - {model_id: persistenceRW, method: persistence_rw, schedule: daily,
-         args: {transform: {chla: log}}}
     # The group's variables, each named once. To add a target, add an entry here and make it in
     # challenge/targets/lakes_targets.R; nothing else changes.
     #   duration, max_horizon   the time step, and how many days ahead to forecast
     #   long_name, description  what the dashboard and the catalog call it
     #   latency                 the time between an observation and its appearance in the targets
+    #   baselines               the reference forecasts made for it: a model_id with its settings
+    #                           (`method`, default the model_id; `schedule`, default daily; and the
+    #                           method's own, such as `transform`). A model listed by several
+    #                           variables is made once, for them.
     group_vars:
       temperature:
         duration: P1D
@@ -134,6 +142,9 @@ target_groups:
         long_name: Water_temperature
         description: Surface Mean Daily Water Temperature (Celsius)
         latency: "~ 1 day"
+        baselines:
+          climatology: {}
+          persistenceRW: {method: persistence_rw}
         var_doi: "None"
         var_citation: "None"
       chla:
@@ -142,6 +153,10 @@ target_groups:
         long_name: Chlorophyll_a
         description: Daily mean Chlorophyll-a (ug/L)
         latency: "~ 1 day"
+        baselines:
+          climatology: {}
+          # Chlorophyll-a is positive and skewed, so its random walk is on the logarithm.
+          persistenceRW: {method: persistence_rw, transform: log}
         var_doi: "None"
         var_citation: "None"
 
@@ -173,10 +188,6 @@ dashboard:
   # earlier_forecast_days: 30
   # A working example submission, linked from the instructions.
   example_submission_repo: rqthomas/challenge-template-example-submission
-  # Further references to cite, one string each. They are shown on the home page and the Data
-  # page after catalog_config's citation_text, and web addresses in them become links.
-  citations:
-    - "Thomas, R.Q. and C. Boettiger. 2026. Cyberinfrastructure to Support Ecological Forecasting Challenges. Ecosphere 17:e70682 https://doi.org/10.1002/ecs2.70682."
 
 # CATALOG --------------------------------------------------------------------
 catalog_config:
@@ -196,9 +207,3 @@ catalog_config:
   # and sites, and its extent is that of the sites in sites.csv.
   host_url: "https://www.ltreb-reservoirs.org"
   host_name: "Virginia Tech Center for Ecosystem Forecasting"
-  # The water temperature targets are the Virginia Reservoirs LTREB's, from the VERA
-  # Forecasting Challenge (https://www.ltreb-reservoirs.org/vera4cast/). CHANGE the
-  # three citation keys for your own data.
-  citation_doi_link: "https://doi.org/10.22541/essoar.15011733/v1"
-  citation_doi: "10.22541/essoar.15011733/v1"
-  citation_text: "Cayelan C. Carey, Adrienne Breef-Pilz, Austin D. Delany, et al. A real-time, automated ecological monitoring workflow and data publication program to enable daily ecosystem forecasting. ESS Open Archive. 05 November 2026. https://doi.org/10.22541/essoar.15011733/v1"
