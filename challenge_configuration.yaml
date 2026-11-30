@@ -194,8 +194,8 @@ catalog_config:
   # (`challenge_long_name`); set about_string, about_title, documentation_url or catalog_title
   # to point elsewhere. Its collections are in the folders forecasts, scores, summaries, targets
   # and sites, and its extent is that of the sites in sites.csv.
-  host_url: "https://ecoforecast.org/"
-  host_name: "Ecological Forecasting Initiative"
+  host_url: "https://www.ltreb-reservoirs.org"
+  host_name: "Virginia Tech Center for Ecosystem Forecasting"
   # The water temperature targets are the Virginia Reservoirs LTREB's, from the VERA
   # Forecasting Challenge (https://www.ltreb-reservoirs.org/vera4cast/). CHANGE the
   # three citation keys for your own data.
