@@ -89,11 +89,30 @@ target_metadata_gsheet: https://docs.google.com/spreadsheets/d/10YTX9ae_C1rFdLgE
 example_model_id: example
 
 # TARGET GROUPS --------------------------------------------------------------
+# The targets script writes each group's targets in parquet, the format every stage reads,
+# and a plain CSV copy of the same rows (a spreadsheet opens it). Each kind of file has a
+# folder tree of its own, so that opening a folder as a dataset never meets a file of another
+# kind (a CSV would fail it, a grid or a snapshot would count rows twice):
+#   targets/            the parquet, `targets_parquet_file` below
+#   targets-csv/        the CSV, `targets_file` below
+#   targets-grid/       the regular grid (named from targets_bucket)
+#   targets-snapshots/  the snapshots, one pub_date=<date> folder each (named from targets_bucket)
+targets:
+  # true: also write the regular grid, a row for every time step of every site and variable
+  # (the observation empty where there is none), for time series libraries.
+  regular_grid: false
+  # daily, weekly or monthly: keep dated copies of the parquet, so a model can be rebuilt on
+  # the targets it was given. Each is a full copy. none: keep none.
+  snapshots:
+    every: none
+
 target_groups:
   Lakes:
     targets_script: challenge/targets/lakes_targets.R
-    # CHANGE with project_id: the file the targets script writes.
-    targets_file: "https://s3.us-east-005.backblazeb2.com/template-challenge/targets/project_id=templatecast/duration=P1D/lakes-targets.csv.gz"
+    # CHANGE with project_id: the native parquet targets, under `targets_bucket` ...
+    targets_parquet_file: "https://s3.us-east-005.backblazeb2.com/template-challenge/targets/project_id=templatecast/duration=P1D/lakes-targets.parquet"
+    # ... and the CSV copy of the same rows, in a folder of its own.
+    targets_file: "https://s3.us-east-005.backblazeb2.com/template-challenge/targets-csv/project_id=templatecast/duration=P1D/lakes-targets.csv"
     variable: [temperature]
     duration: [P1D]
     max_horizon: [30]
