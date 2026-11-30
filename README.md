@@ -61,9 +61,8 @@ repository listed in `registry/forecast_repos.csv`. There is no submissions
 bucket and no key to hand out. A participant
 
 1. adds `challenge-model.yaml` at the repository root. It names the challenge
-   and the model, and gives the model's metadata (the questions of the
-   registration form, answered the same way); the catalog's model records are
-   built from it:
+   and the model, and gives the model's metadata (its description, type and
+   how it treats uncertainty); the catalog's model records are built from it:
 
    ```yaml
    challenge: templatecast        # your project_id

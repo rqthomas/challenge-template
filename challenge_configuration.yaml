@@ -85,20 +85,24 @@ submissions:
   baselines_destination: forecasts_bucket
   min_reference_date: '2026-01-01'
 
+# The questions a model description answers (the keys of a model in challenge-model.yaml) are the
+# EFI set, with their valid answers; the Instructions page lists them and the dashboard publishes
+# them for the example submission's check. To change a question or add your own, uncomment and edit
+# (see the engine's docs/configuration.md, `model_questions`). Quote answers: YAML reads a bare No
+# as false.
+# model_questions:
+#   model_type:
+#     answers: ["empirical", "process-based", "machine learning", "multi-model ensemble"]
+#     strict: true          # a wrong answer refuses the registration, not only a warning
+#   lake_depth:             # a question of your own, shown on the model's page
+#     question: "Which depth is the model for?"
+#     answers: ["surface", "bottom"]
+
 # SITES ----------------------------------------------------------------------
 # One row per site; the `lakes` column marks the sites of the Lakes group.
 sites:
   metadata_url: sites.csv
   columns: {site_id: site_id, site_name: site_name, latitude: latitude, longitude: longitude}
-
-# REGISTRATION AND VARIABLES -------------------------------------------------
-# The EFI registration form's responses; only rows naming this project_id are
-# used. CHANGE to your own form's sheet, or keep EFI's and ask EFI to add your
-# challenge to it.
-model_metadata_gsheet: https://docs.google.com/spreadsheets/d/1f177dpaxLzc4UuQ4_SJV9JWIbQPlilVnEztyvZE6aSU/edit?usp=sharing
-# The variables' long names, descriptions and latencies are in `group_vars` below, so no
-# spreadsheet is needed for them (`target_metadata_gsheet` is optional).
-example_model_id: example
 
 # TARGET GROUPS --------------------------------------------------------------
 # The targets script writes each group's targets in parquet, the format every stage reads,
@@ -177,7 +181,6 @@ ci:
 dashboard:
   title: 'Example Forecasting Challenge'
   contact_email: 'rqthomas@vt.edu'
-  registration_form_url: 'https://forms.gle/kg2Vkpho9BoMXSy57'
   n_plot_sites: 2
   # The leaderboard's "Horizon" toggle: all horizons, or one of these lead times (days).
   horizons: [1, 7]
