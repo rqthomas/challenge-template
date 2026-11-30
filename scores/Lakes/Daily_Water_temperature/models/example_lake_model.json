@@ -22,8 +22,8 @@
     "end_datetime": "2026-11-29T00:00:00Z",
     "providers": [
       {
-        "url": "https://rqthomas.github.io/challenge-template/",
-        "name": "Example Forecasting Challenge",
+        "url": "https://github.com/rqthomas",
+        "name": "rqthomas",
         "roles": [
           "producer",
           "processor",
@@ -31,8 +31,8 @@
         ]
       },
       {
-        "url": "https://ecoforecast.org/",
-        "name": "Ecological Forecasting Initiative",
+        "url": "https://www.ltreb-reservoirs.org",
+        "name": "Virginia Tech Center for Ecosystem Forecasting",
         "roles": [
           "host"
         ]
