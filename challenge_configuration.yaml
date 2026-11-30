@@ -93,10 +93,13 @@ example_model_id: example
 # and a plain CSV copy of the same rows (a spreadsheet opens it). Each kind of file has a
 # folder tree of its own, so that opening a folder as a dataset never meets a file of another
 # kind (a CSV would fail it, a grid or a snapshot would count rows twice):
-#   targets/            the parquet, `targets_parquet_file` below
-#   targets-csv/        the CSV, `targets_file` below
-#   targets-grid/       the regular grid (named from targets_bucket)
-#   targets-snapshots/  the snapshots, one pub_date=<date> folder each (named from targets_bucket)
+#   targets/            the parquet
+#   targets-csv/        the CSV
+#   targets-grid/       the regular grid
+#   targets-snapshots/  the snapshots, one pub_date=<date> folder each
+# They are named from `targets_bucket`, `project_id`, the group's `theme` and its duration, e.g.
+# targets/project_id=templatecast/duration=P1D/lakes-targets.parquet, so a group lists no addresses
+# (`targets_parquet_file` and `targets_file` can name them if you want others).
 targets:
   # true: also write the regular grid, a row for every time step of every site and variable
   # (the observation empty where there is none), for time series libraries.
@@ -109,16 +112,6 @@ targets:
 target_groups:
   Lakes:
     targets_script: challenge/targets/lakes_targets.R
-    # CHANGE with project_id: the native parquet targets, under `targets_bucket` ...
-    targets_parquet_file: "https://s3.us-east-005.backblazeb2.com/template-challenge/targets/project_id=templatecast/duration=P1D/lakes-targets.parquet"
-    # ... and the CSV copy of the same rows, in a folder of its own.
-    targets_file: "https://s3.us-east-005.backblazeb2.com/template-challenge/targets-csv/project_id=templatecast/duration=P1D/lakes-targets.csv"
-    # To add a target, add it to these three lists (one entry each, in the same order) and to
-    # `group_vars`, and make it in challenge/targets/lakes_targets.R. Nothing else changes: the
-    # variable's name and description come from the target metadata sheet (`chla` is already there).
-    variable: [temperature, chla]
-    duration: [P1D, P1D]
-    max_horizon: [30, 30]
     # Participants' file names start with the theme: lakes-2026-01-01-mymodel.csv
     theme: lakes
     focal_sites: [fcre, bvre]
@@ -129,9 +122,11 @@ target_groups:
       # Chlorophyll-a is positive and skewed, so the random walk is on its logarithm.
       - {model_id: persistenceRW, method: persistence_rw, schedule: daily,
          args: {transform: {chla: log}}}
-    # What the dashboard and the catalog say about each variable: `long_name` (also the catalog's
-    # name for it), `description`, and `latency`, the time between an observation and its
-    # appearance in the targets (the Targets page shows it). The horizon is `max_horizon`.
+    # The group's variables, each named once. To add a target, add an entry here and make it in
+    # challenge/targets/lakes_targets.R; nothing else changes.
+    #   duration, max_horizon   the time step, and how many days ahead to forecast
+    #   long_name, description  what the dashboard and the catalog call it
+    #   latency                 the time between an observation and its appearance in the targets
     group_vars:
       temperature:
         duration: P1D
@@ -192,13 +187,13 @@ catalog_config:
   # set catalog_repo to it and leave out catalog_branch (see the engine's
   # docs/launching-a-new-challenge.md, "The catalog").
   catalog_branch: catalog
-  # The folder the branch is cloned into, next to this repository (only on the
-  # machine that runs the stage; its name does not matter, but keep it specific).
-  catalog_path: 'challenge-template-catalog'
-  catalog_title: "Example Forecasting Challenge"
-  about_string: 'https://projects.ecoforecast.org/challenge-template'
-  about_title: 'Example Forecasting Challenge'
-  documentation_url: 'https://rqthomas.github.io/challenge-template/'
+  # A local folder name, next to this repository on the machine that runs the stage, that the
+  # branch is cloned into. It is not a repository or an address; its name does not matter.
+  catalog_path: catalog-checkout
+  # The catalog links to this challenge's dashboard (`challenge_url`) and names it
+  # (`challenge_long_name`); set about_string, about_title, documentation_url or catalog_title
+  # to point elsewhere. Its collections are in the folders forecasts, scores, summaries, targets
+  # and sites, and its extent is that of the sites in sites.csv.
   host_url: "https://ecoforecast.org/"
   host_name: "Ecological Forecasting Initiative"
   # The water temperature targets are the Virginia Reservoirs LTREB's, from the VERA
@@ -207,11 +202,3 @@ catalog_config:
   citation_doi_link: "https://doi.org/10.22541/essoar.15011733/v1"
   citation_doi: "10.22541/essoar.15011733/v1"
   citation_text: "Cayelan C. Carey, Adrienne Breef-Pilz, Austin D. Delany, et al. A real-time, automated ecological monitoring workflow and data publication program to enable daily ecosystem forecasting. ESS Open Archive. 05 November 2026. https://doi.org/10.22541/essoar.15011733/v1"
-  forecast_path: 'challenge-template-catalog/forecasts'
-  scores_path: 'challenge-template-catalog/scores'
-  summaries_path: 'challenge-template-catalog/summaries'
-  targets_path: 'challenge-template-catalog/targets/'
-  site_path: 'challenge-template-catalog/sites'
-  site_type: 'MultiPoint'
-  # The catalog's spatial extent: the sites in sites.csv (the two Virginia reservoirs).
-  bbox: {max_lat: 37.32, min_lat: 37.30, max_lon: -79.81, min_lon: -79.84}
