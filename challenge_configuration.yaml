@@ -113,9 +113,12 @@ target_groups:
     targets_parquet_file: "https://s3.us-east-005.backblazeb2.com/template-challenge/targets/project_id=templatecast/duration=P1D/lakes-targets.parquet"
     # ... and the CSV copy of the same rows, in a folder of its own.
     targets_file: "https://s3.us-east-005.backblazeb2.com/template-challenge/targets-csv/project_id=templatecast/duration=P1D/lakes-targets.csv"
-    variable: [temperature]
-    duration: [P1D]
-    max_horizon: [30]
+    # To add a target, add it to these three lists (one entry each, in the same order) and to
+    # `group_vars`, and make it in challenge/targets/lakes_targets.R. Nothing else changes: the
+    # variable's name and description come from the target metadata sheet (`chla` is already there).
+    variable: [temperature, chla]
+    duration: [P1D, P1D]
+    max_horizon: [30, 30]
     # Participants' file names start with the theme: lakes-2026-01-01-mymodel.csv
     theme: lakes
     focal_sites: [fcre, bvre]
@@ -123,9 +126,12 @@ target_groups:
     thumbnail_title: 'Falling Creek Reservoir catwalk (VERA)'
     baselines:
       - {model_id: climatology, method: climatology, schedule: daily}
-      - {model_id: persistenceRW, method: persistence_rw, schedule: daily}
+      # Chlorophyll-a is positive and skewed, so the random walk is on its logarithm.
+      - {model_id: persistenceRW, method: persistence_rw, schedule: daily,
+         args: {transform: {chla: log}}}
     group_vars:
       temperature: {duration: P1D, max_horizon: 30, var_doi: "None", var_citation: "None"}
+      chla: {duration: P1D, max_horizon: 30, var_doi: "None", var_citation: "None"}
 
 # GITHUB ACTIONS -------------------------------------------------------------
 ci:

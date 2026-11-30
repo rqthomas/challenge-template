@@ -6,7 +6,7 @@ We invite you to submit forecasts to the `r cfg$challenge_long_name`!
 
 This is an example challenge built from the
 [challenge template](https://github.com/eco4cast/challenge-template): it
-forecasts daily water temperature at two drinking-water reservoirs in Virginia.
+forecasts daily water temperature and chlorophyll-a at two drinking-water reservoirs in Virginia.
 The observations are from the Virginia Reservoirs LTREB project's
 [VERA Forecasting Challenge](https://www.ltreb-reservoirs.org/vera4cast/).
 

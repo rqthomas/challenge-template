@@ -6,7 +6,7 @@ a new challenge: press **Use this template**, name the new repository
 `<project_id>-challenge`, and follow the engine's
 [launch guide](https://github.com/eco4cast/challenge-ci/blob/main/docs/launching-a-new-challenge.md).
 
-The example challenge forecasts daily water temperature at two reservoirs, using the
+The example challenge forecasts daily water temperature and chlorophyll-a at two reservoirs, using the
 Virginia Reservoirs LTREB's public data from the
 [VERA Forecasting Challenge](https://www.ltreb-reservoirs.org/vera4cast/) (one target
 group, `Lakes`).

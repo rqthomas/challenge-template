@@ -1,4 +1,4 @@
-# Lakes targets: daily mean water temperature at two reservoirs.
+# Lakes targets: daily mean water temperature and chlorophyll-a at two reservoirs.
 #
 # An example of a targets script. Its data come from a public file, the in situ
 # targets of the VERA Forecasting Challenge (Virginia Reservoirs LTREB,
@@ -23,22 +23,25 @@ sites <- read_sites(cfg, "Lakes")
 source_url <- paste0("https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/targets/",
                      "project_id=vera4cast/duration=P1D/daily-insitu-targets.csv.gz")
 
-# VERA measures temperature at many depths (a `depth_m` column), but this
-# challenge's format has one series per site. So each reservoir's series is the
-# sensor VERA forecasts at, 1.6 m in Falling Creek Reservoir (fcre) and 1.5 m in
-# Beaverdam Reservoir (bvre), and the variable is called `temperature`.
+# VERA measures at many depths (a `depth_m` column), but this challenge's format
+# has one series per site and variable. So each reservoir's series is the sensor
+# VERA forecasts at, 1.6 m in Falling Creek Reservoir (fcre) and 1.5 m in
+# Beaverdam Reservoir (bvre). VERA's variable names are renamed to this
+# challenge's (`variable` in the config): to add a variable, add a name here and
+# in `target_groups$Lakes` of the config; the engine needs no change.
 focal_depth_m <- c(fcre = 1.6, bvre = 1.5)
+variables <- c(Temp_C_mean = "temperature", Chla_ugL_mean = "chla")
 
 observations <- readr::read_csv(source_url, show_col_types = FALSE, progress = FALSE) |>
   dplyr::filter(
-    variable == "Temp_C_mean",
+    variable %in% names(variables),
     site_id %in% sites$site_id,
     dplyr::near(depth_m, unname(focal_depth_m[site_id]))
   ) |>
-  dplyr::mutate(variable = "temperature") |>
+  dplyr::mutate(variable = unname(variables[variable])) |>
   # The file starts each series before its sensor was installed: begin at the
   # first observation.
-  dplyr::filter(datetime >= min(datetime[!is.na(observation)]), .by = site_id) |>
+  dplyr::filter(datetime >= min(datetime[!is.na(observation)]), .by = c(site_id, variable)) |>
   dplyr::select(site_id, datetime, variable, observation)
 
 # Standard ending -------------------------------------------------------------
