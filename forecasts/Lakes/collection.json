@@ -26,6 +26,11 @@
       "href": "Daily_Water_temperature/collection.json"
     },
     {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Chlorophyll_a/collection.json"
+    },
+    {
       "rel": "parent",
       "type": "application/json",
       "href": "../collection.json"
@@ -68,7 +73,7 @@
       "interval": [
         [
           "2026-11-20T00:00:00Z",
-          "2026-12-30T00:00:00Z"
+          "2026-12-31T00:00:00Z"
         ]
       ]
     }
