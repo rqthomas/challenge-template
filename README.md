@@ -75,7 +75,7 @@ bucket and no key to hand out. A participant
        dynamic: true
    ```
 
-2. commits forecasts to `forecasts/` as `.csv` or `.csv.gz` files. **File names
+2. commits forecasts to `forecasts/` as `.csv`, `.csv.gz` or `.parquet` files. **File names
    are free**: a forecast is identified by its `model_id` and `reference_datetime`
    columns, one file can hold several variables, and one file can serve several
    challenges (each keeps only the rows with its own variables, durations and
