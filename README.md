@@ -291,21 +291,13 @@ GitHub:
    catalog, give it a repository of its own instead (the engine's
    [launch guide](https://github.com/eco4cast/challenge-ci/blob/main/docs/launching-a-new-challenge.md#the-catalog)
    describes both).
-8. **Set up the dashboard on GitHub Pages** (once). The dashboard workflow pushes the
-   built site to a `gh-pages` branch, which must exist first (commit or stash any
-   uncommitted changes before this, because the first command empties your working
-   folder until you switch back):
-   ```sh
-   git switch --orphan gh-pages
-   touch .nojekyll && git add .nojekyll
-   git commit -m "Create gh-pages"
-   git push -u origin gh-pages
-   git switch main
-   ```
+8. **Set up the dashboard on GitHub Pages** (once). Run the *dashboard* workflow with
+   *Dry run* unticked: its first run creates the `gh-pages` branch, which holds only the
+   built site.
    Then, on github.com, open **Settings → Pages**, set **Source** to *Deploy from a
    branch*, **Branch** to `gh-pages`, folder `/ (root)`, and **Save**. The page shows the
    site's address (here `https://rqthomas.github.io/challenge-template/`); put it in
-   `challenge_url` in the config. Run the *dashboard* workflow with *Dry run* unticked and
-   the site is live within a minute or two. The engine's
+   `challenge_url` in the config. The site is live within a minute or two, and each
+   dashboard run updates it. The engine's
    [launch guide](https://github.com/eco4cast/challenge-ci/blob/main/docs/launching-a-new-challenge.md#9-set-up-publishing)
    lists what to do if a step fails.
